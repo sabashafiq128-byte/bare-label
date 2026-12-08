@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bare Label – Is this product right for your skin and hair?</title>
+<meta name="description" content="Paste an ingredient list, choose your skin or hair type, and get a calm, honest read on whether a product suits you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EDE2;--sand:#E7DCCB;--ink:#2A201B;--mute:#7A6A5E;--line:#D6C8B5;--accent:#6B2E3B;--good:#4F6B4A;--warn:#A87A2B;--bad:#8C3B34}
+@media (prefers-color-scheme:dark){:root{--bg:#1F1814;--sand:#2B221C;--ink:#EFE6D8;--mute:#A8998A;--line:#4A3D33;--accent:#D49AA6;--good:#9DB896;--warn:#D9B36A;--bad:#D68880}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;text-decoration:none;letter-spacing:.01em}
+nav a{margin-left:26px;text-decoration:none;color:var(--mute);font-size:15px}
+nav a:hover{color:var(--ink)}
+.hero{padding:96px 0 72px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:end}
+.hero h1{font-size:clamp(52px,8vw,104px);letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{color:var(--mute);max-width:34ch;margin:0 0 24px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:14px 30px;border:0;font:500 15px 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.02em}
+.btn:hover{background:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(34px,5vw,52px);margin-bottom:40px}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+label,.lbl{display:block;font-size:14px;color:var(--mute);margin:0 0 8px}
+textarea,select{width:100%;background:transparent;color:var(--ink);border:1px solid var(--line);padding:14px;font:400 16px 'DM Sans',sans-serif;border-radius:0}
+textarea{min-height:190px;resize:vertical}
+.row{margin-bottom:22px}
+.tabs{display:flex;gap:0;margin-bottom:26px;border:1px solid var(--line);width:max-content}
+.tabs button{background:none;border:0;padding:10px 24px;font:500 15px 'DM Sans',sans-serif;color:var(--mute);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:7px 16px;border:1px solid var(--line);font-size:14px;color:var(--ink)}
+.chips input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.note{font-size:14px;color:var(--mute)}
+#result{background:var(--sand);padding:40px;min-height:100%}
+#result .empty{color:var(--mute);font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.25}
+.score{font-family:'Cormorant Garamond',serif;font-size:110px;line-height:.9}
+.verdict{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;margin:8px 0 24px}
+#result h3{font-size:22px;margin:26px 0 8px}
+#result ul{margin:0;padding:0;list-style:none}
+#result li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+#result li b{font-weight:500}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.cols h3{font-size:28px;margin-bottom:10px}
+.cols p{color:var(--mute);margin:0;font-size:16px}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;font-size:13px;color:var(--mute)}
+footer p{max-width:70ch;margin:0 0 10px}
+@media(max-width:780px){.hero,.tool,.cols{grid-template-columns:1fr;gap:36px}.hero{padding:56px 0 48px}nav a{margin-left:16px}#result{padding:28px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="#">Bare Label</a><nav><a href="#check">Check a product</a><a href="#why">Why it’s different</a></nav></header>
+<div class="hero">
+<h1>Know what you put on your <em>skin</em> and hair.</h1>
+<div><p>Paste any ingredient list. Tell us your skin or hair type. Get a calm, honest answer in seconds.</p><a class="btn" href="#check">Check a product</a></div>
+</div>
+</div>
+
+<section id="check"><div class="wrap">
+<h2>Check a product</h2>
+<div class="tool">
+<div>
+<div class="tabs" role="group" aria-label="Product type">
+<button id="tSkin" aria-pressed="true" type="button">Skin</button>
+<button id="tHair" aria-pressed="false" type="button">Hair</button>
+</div>
+<div class="row"><span class="lbl">Your type</span><div class="chips" id="types"></div></div>
+<div class="row"><label for="ing">Ingredient list</label>
+<textarea id="ing" placeholder="Water, Glycerin, Niacinamide, Fragrance, Cetearyl Alcohol…"></textarea>
+<p class="note">Photo upload is coming next. For now, copy the ingredients from the brand’s website or type them in.</p></div>
+<button class="btn" id="go" type="button">Read the label</button>
+<button class="btn" id="demo" type="button" style="background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px">Try an example</button>
+</div>
+<div id="result" aria-live="polite"><p class="empty">Your result will appear here.</p></div>
+</div>
+</div></section>
+
+<section id="why"><div class="wrap">
+<h2>Honest by design</h2>
+<div class="cols">
+<div><h3>Personal, not scary</h3><p>No “toxic” labels. We explain what an ingredient does and whether it suits your type.</p></div>
+<div><h3>Skin and scalp together</h3><p>One place for your face, body and hair routine, built around how you actually live.</p></div>
+<div><h3>Recommendations earned</h3><p>We only suggest products that score well for you. Never the other way round.</p></div>
+</div></section>
+
+<footer><div class="wrap">
+<p><b>Affiliate disclosure:</b> some links on this site may earn us a commission at no extra cost to you. A commission never changes a score.</p>
+<p><b>Not medical advice.</b> Bare Label is an educational tool. For eczema, severe acne, allergies or pregnancy questions, please speak to a dermatologist or doctor.</p>
+<p>© Bare Label</p>
+</div></footer>
+
+<script>
+// ---- RULES DATABASE (your real asset: keep growing it) ----
+// [aliases, label, note, {type: points}]  points: +2 great ... -2 poor
+const SKIN_TYPES={dry:"Dry",oily:"Oily",combo:"Combination",sensitive:"Sensitive",acne:"Acne-prone"};
+const HAIR_TYPES={dry:"Dry or damaged",oily:"Oily scalp",curly:"Curly or coily",sensitive:"Sensitive scalp"};
+const SKIN=[
+[["glycerin"],"Glycerin","A reliable humectant that draws water into skin.",{dry:2,oily:1,combo:1,sensitive:1,acne:1}],
+[["hyaluronic","sodium hyaluronate"],"Hyaluronic acid","Holds water at the surface for plump, hydrated skin.",{dry:2,oily:1,combo:1,sensitive:1,acne:1}],
+[["niacinamide"],"Niacinamide","Supports the barrier and can calm oil and redness.",{dry:1,oily:2,combo:2,sensitive:1,acne:2}],
+[["ceramide"],"Ceramides","Barrier-building lipids that lock moisture in.",{dry:2,oily:1,combo:1,sensitive:2,acne:1}],
+[["panthenol"],"Panthenol","Soothing and hydrating.",{dry:1,oily:1,combo:1,sensitive:2,acne:1}],
+[["squalane"],"Squalane","Light, skin-like oil that moisturises without heaviness.",{dry:2,oily:1,combo:1,sensitive:1,acne:1}],
+[["allantoin","centella","cica","madecassoside"],"Soothing botanicals","Calming ingredients that help redness-prone skin.",{dry:1,oily:1,combo:1,sensitive:2,acne:1}],
+[["salicylic"],"Salicylic acid","Clears pores. Helpful for oil and breakouts, but can dry or sting.",{dry:-1,oily:2,combo:1,sensitive:-1,acne:2}],
+[["glycolic","lactic acid","mandelic"],"Exfoliating acid (AHA)","Smooths texture, but can irritate sensitive or dry skin.",{dry:-1,oily:1,combo:1,sensitive:-2,acne:1}],
+[["retinol","retinal","retinyl"],"Retinoid","Powerful for texture and ageing, but needs a slow start.",{dry:-1,oily:1,combo:1,sensitive:-2,acne:1}],
+[["benzoyl peroxide"],"Benzoyl peroxide","Effective against acne, but quite drying.",{dry:-2,oily:1,combo:0,sensitive:-2,acne:2}],
+[["vitamin c","ascorbic","ascorbyl"],"Vitamin C","Brightening antioxidant. Strong forms may sting sensitive skin.",{dry:1,oily:1,combo:1,sensitive:-1,acne:1}],
+[["fragrance","parfum"],"Fragrance","A common cause of irritation and allergy, with no skin benefit.",{dry:-1,oily:0,combo:0,sensitive:-2,acne:-1}],
+[["limonene","linalool","citronellol","geraniol","eugenol","citral"],"Fragrance allergens","Scent components that can trigger reactions.",{dry:-1,oily:0,combo:0,sensitive:-2,acne:-1}],
+[["essential oil","lavender oil","peppermint","eucalyptus","tea tree","citrus","orange peel","lemon"],"Essential oils","Can sensitise skin, especially with sun exposure.",{dry:-1,oily:-1,combo:-1,sensitive:-2,acne:-1}],
+[["alcohol denat","sd alcohol","isopropyl alcohol","ethanol"],"Drying alcohol","Gives a quick-dry feel but can strip the barrier.",{dry:-2,oily:0,combo:-1,sensitive:-2,acne:-1}],
+[["sodium lauryl sulfate","sodium lauryl sulphate"],"Harsh sulfate","Strong cleanser that can strip and irritate.",{dry:-2,oily:-1,combo:-1,sensitive:-2,acne:-1}],
+[["coconut oil","cocos nucifera"],"Coconut oil","Rich and often pore-clogging on the face.",{dry:1,oily:-2,combo:-1,sensitive:0,acne:-2}],
+[["isopropyl myristate","isopropyl palmitate","cocoa butter","theobroma"],"Heavy emollient","Rich texture that can clog pores in some people.",{dry:1,oily:-2,combo:-1,sensitive:0,acne:-2}],
+[["mineral oil","petrolatum","paraffinum"],"Occlusives","Seal moisture in. Great for very dry skin, heavy for oily skin.",{dry:2,oily:-1,combo:0,sensitive:1,acne:-1}],
+[["dimethicone"],"Dimethicone","Silky silicone that smooths and protects.",{dry:1,oily:0,combo:0,sensitive:1,acne:0}],
+[["cetearyl alcohol","cetyl alcohol","stearyl alcohol"],"Fatty alcohols","Gentle, softening ingredients (not drying).",{dry:1,oily:0,combo:0,sensitive:0,acne:0}],
+[["zinc oxide","titanium dioxide"],"Mineral sunscreen filter","Gentle, broad protection.",{dry:0,oily:0,combo:0,sensitive:2,acne:1}],
+[["oxybenzone","octinoxate"],"Chemical sun filter","Effective, but may irritate sensitive skin.",{dry:0,oily:0,combo:0,sensitive:-1,acne:0}],
+[["phenoxyethanol"],"Phenoxyethanol","A widely used, well-tolerated preservative at normal levels.",{dry:0,oily:0,combo:0,sensitive:0,acne:0}],
+[["methylisothiazolinone","methylchloroisothiazolinone"],"Isothiazolinone preservative","A known contact allergen.",{dry:-1,oily:-1,combo:-1,sensitive:-2,acne:-1}],
+[["clay","kaolin","bentonite","charcoal"],"Clay or charcoal","Absorbs oil. Great for oily skin, drying for dry skin.",{dry:-2,oily:2,combo:1,sensitive:-1,acne:1}],
+[["shea butter","butyrospermum"],"Shea butter","Nourishing and rich.",{dry:2,oily:-1,combo:0,sensitive:1,acne:-1}]
+];
+const HAIR=[
+[["sodium lauryl sulfate","sodium lauryl sulphate","ammonium lauryl sulfate"],"Strong sulfate","Cleans hard and can leave hair and scalp dry or irritated.",{dry:-2,oily:0,curly:-2,sensitive:-2}],
+[["sodium laureth sulfate","sodium laureth sulphate"],"Mild sulfate","Cleans well. Can be drying for dry or curly hair.",{dry:-1,oily:1,curly:-1,sensitive:-1}],
+[["cocamidopropyl betaine","decyl glucoside","coco-glucoside","sodium cocoyl"],"Gentle cleanser","Cleans without stripping.",{dry:2,oily:1,curly:2,sensitive:2}],
+[["dimethicone","amodimethicone","cyclopentasiloxane"],"Silicone","Adds slip and shine, but can build up on fine, oily or curly hair.",{dry:0,oily:-1,curly:-1,sensitive:0}],
+[["keratin","hydrolyzed wheat protein","hydrolyzed silk","hydrolyzed"],"Protein","Strengthens damaged hair. Too much can feel stiff.",{dry:1,oily:0,curly:1,sensitive:0}],
+[["argan","jojoba","avocado oil","olive oil","shea butter","mango butter"],"Nourishing oils and butters","Soften and seal moisture. Heavy on an oily scalp.",{dry:2,oily:-2,curly:2,sensitive:0}],
+[["coconut oil"],"Coconut oil","Good for some curly hair. Can clog the scalp.",{dry:1,oily:-2,curly:1,sensitive:-1}],
+[["panthenol","aloe","glycerin"],"Moisture-binding ingredients","Add and hold moisture in hair.",{dry:2,oily:0,curly:2,sensitive:1}],
+[["zinc pyrithione","ketoconazole","salicylic"],"Scalp treatment active","Helpful for dandruff and oil, may dry the lengths.",{dry:-1,oily:2,curly:-1,sensitive:0}],
+[["fragrance","parfum"],"Fragrance","A common scalp irritant.",{dry:0,oily:0,curly:0,sensitive:-2}],
+[["alcohol denat","sd alcohol","isopropyl alcohol"],"Drying alcohol","Can leave hair dry and frizzy.",{dry:-2,oily:0,curly:-2,sensitive:-1}],
+[["cetearyl alcohol","cetyl alcohol","behentrimonium","stearyl alcohol"],"Conditioning agents","Soften and detangle without drying.",{dry:2,oily:0,curly:2,sensitive:0}],
+[["peppermint","tea tree","menthol"],"Cooling oils","Refreshing, but can sting a sensitive scalp.",{dry:0,oily:1,curly:0,sensitive:-2}],
+[["methylisothiazolinone","methylchloroisothiazolinone"],"Isothiazolinone preservative","A known contact allergen.",{dry:-1,oily:-1,curly:-1,sensitive:-2}]
+];
+
+// ---- UI ----
+let mode="skin",type="dry";
+const $=id=>document.getElementById(id);
+function drawTypes(){
+  const T=mode==="skin"?SKIN_TYPES:HAIR_TYPES; if(!T[type])type=Object.keys(T)[0];
+  $("types").innerHTML=Object.entries(T).map(([k,v])=>`<label><input type="radio" name="t" value="${k}" ${k===type?"checked":""}><span>${v}</span></label>`).join("");
+  $("types").querySelectorAll("input").forEach(i=>i.onchange=()=>type=i.value);
+}
+function setMode(m){mode=m;$("tSkin").setAttribute("aria-pressed",m==="skin");$("tHair").setAttribute("aria-pressed",m==="hair");drawTypes()}
+$("tSkin").onclick=()=>setMode("skin");$("tHair").onclick=()=>setMode("hair");
+$("demo").onclick=()=>{$("ing").value="Aqua, Glycerin, Niacinamide, Cetearyl Alcohol, Fragrance, Limonene, Dimethicone, Panthenol, Phenoxyethanol";};
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("go").onclick=()=>{
+  const raw=$("ing").value.trim();
+  if(!raw){$("result").innerHTML='<p class="empty">Paste an ingredient list first, then choose Read the label.</p>';return}
+  const DB=mode==="skin"?SKIN:HAIR;
+  const items=raw.toLowerCase().split(/[,\n;•]+/).map(s=>s.trim()).filter(Boolean);
+  const hits=[];const seen=new Set();
+  items.forEach((it,i)=>{
+    DB.forEach((r,idx)=>{
+      if(seen.has(idx))return;
+      if(r[0].some(a=>it.includes(a))){
+        seen.add(idx);
+        const w=i<5?1.4:i<10?1:.7; // earlier = higher concentration
+        hits.push({label:r[1],note:r[2],pts:r[3][type],w,pos:i+1});
+      }
+    });
+  });
+  let score=70;hits.forEach(h=>score+=h.pts*h.w*5);
+  score=Math.max(5,Math.min(98,Math.round(score)));
+  const good=hits.filter(h=>h.pts>0).sort((a,b)=>b.pts*b.w-a.pts*a.w).slice(0,4);
+  const bad=hits.filter(h=>h.pts<0).sort((a,b)=>a.pts*a.w-b.pts*b.w).slice(0,4);
+  const [v,c]=score>=75?["A good match","good"]:score>=50?["Use with some care","warn"]:["Probably skip","bad"];
+  const name=(mode==="skin"?SKIN_TYPES:HAIR_TYPES)[type].toLowerCase();
+  const li=(h,k)=>`<li><b class="${k}">${esc(h.label)}</b> – ${esc(h.note)}</li>`;
+  $("result").innerHTML=`<div class="lbl">For ${name} ${mode}</div>
+  <div class="score ${c}">${score}</div><div class="verdict">${v}</div>
+  ${good.length?`<h3>What works for you</h3><ul>${good.map(h=>li(h,"good")).join("")}</ul>`:""}
+  ${bad.length?`<h3>What to watch</h3><ul>${bad.map(h=>li(h,"bad")).join("")}</ul>`:""}
+  ${!hits.length?'<p>We didn’t recognise any ingredients yet. Our database is still growing. Check the spelling or try the full list.</p>':""}
+  <p class="note" style="margin-top:24px">Recognised ${hits.length} of ${items.length} ingredients. Ingredients listed earlier count for more. This is general guidance, not medical advice.</p>`;
+};
+drawTypes();
+</script>
+</body>
+</html>
